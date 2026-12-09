@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { LeaderboardEntry } from '../types';
 
@@ -47,7 +48,7 @@ export function LeaderboardPage() {
             <tr key={r.userId}>
               <td>{r.rank}</td>
               <td>
-                {r.displayName}
+                <Link to={`/users/${r.userId}`}>{r.displayName}</Link>
                 {r.verified && (
                   <span className="verified" title="已认证">
                     ✔

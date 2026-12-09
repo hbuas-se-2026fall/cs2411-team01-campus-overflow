@@ -8,6 +8,7 @@ import { AskPage } from './pages/AskPage';
 import { LoginPage } from './pages/LoginPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { NotificationsPage } from './pages/NotificationsPage';
+import { ProfilePage } from './pages/ProfilePage';
 
 function Header() {
   const { me, logout } = useAuth();
@@ -32,7 +33,9 @@ function Header() {
         <div className="spacer" />
         {me ? (
           <div className="user">
-            <span className="username">{me.displayName}</span>
+            <Link className="username" to={`/users/${me.id}`}>
+              {me.displayName}
+            </Link>
             <span className="role">{me.role}</span>
             <button onClick={() => logout().then(() => navigate('/'))}>退出</button>
           </div>
@@ -72,6 +75,7 @@ export function App() {
             />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/users/:id" element={<ProfilePage />} />
             <Route
               path="/notifications"
               element={

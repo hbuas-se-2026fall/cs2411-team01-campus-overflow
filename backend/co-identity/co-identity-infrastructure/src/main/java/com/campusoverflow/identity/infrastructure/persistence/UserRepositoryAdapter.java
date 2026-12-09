@@ -10,6 +10,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
@@ -58,6 +59,14 @@ public class UserRepositoryAdapter implements UserRepository {
     @Override
     public List<User> findAllById(Collection<Long> ids) {
         return jpa.findAllById(ids).stream().map(this::toDomain).toList();
+    }
+
+    @Override
+    public List<User> findByKeyword(String keyword, int limit) {
+        String q = keyword == null ? "" : keyword.trim();
+        Pageable page = org.springframework.data.domain.PageRequest.of(0, Math.max(1, limit));
+        return jpa.searchActive(q, page).stream().map(this::toDomain).toList();
+
     }
 
     @Override

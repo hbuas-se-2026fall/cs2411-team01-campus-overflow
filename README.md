@@ -41,8 +41,8 @@ cd ../frontend && npm install && npm run dev      # http://localhost:5173
 
 ### 前端（`frontend/`，React 18 + TS + Vite）
 
-页面：登录 / 注册、问题列表与搜索、问题详情（投票 / 采纳 / 评论）、提问、排行榜、通知；
-组件：悬赏弹窗（`BountyDialog`）、Markdown 编辑器（`MarkdownEditor`）、全局提示（`Toasts`）。
+页面：登录 / 注册、问题列表与搜索、问题详情（投票 / 采纳 / 评论）、提问、排行榜、个人声誉档案（积分 / 徽章 / 流水）、通知；
+组件：悬赏弹窗（`BountyDialog`）、Markdown 编辑器（`MarkdownEditor`，支持 @昵称补全）、全局提示（`Toasts`）。
 
 ## 3. 质量门禁（CI 全绿才可合并）
 

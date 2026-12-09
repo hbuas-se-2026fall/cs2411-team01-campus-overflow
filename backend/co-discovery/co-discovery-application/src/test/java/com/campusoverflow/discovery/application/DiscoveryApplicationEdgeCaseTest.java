@@ -89,7 +89,7 @@ class DiscoveryApplicationEdgeCaseTest {
 
     @Test
     void acceptedAnswerNotifiesItsAuthor() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerAcceptedEvent("evt-2", NOW, 100L, 3L, 9L, 7L, 7L, "红黑树怎么旋转"));
 
@@ -101,7 +101,7 @@ class DiscoveryApplicationEdgeCaseTest {
 
     @Test
     void acceptingYourOwnAnswerIsSilent() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerAcceptedEvent("evt-3", NOW, 100L, 3L, 7L, 7L, 7L, "自问自答"));
 
@@ -111,7 +111,7 @@ class DiscoveryApplicationEdgeCaseTest {
     @Test
     void endorsedAnswerNotifiesAuthorWithEndorserName() {
         when(identity.findUser(9L)).thenReturn(Optional.of(new UserSummary(9L, "王老师", Role.TEACHER, true, "计算机学院")));
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerEndorsedEvent("evt-4", NOW, 100L, 3L, 7L, 9L, "红黑树怎么旋转"));
 
@@ -124,7 +124,7 @@ class DiscoveryApplicationEdgeCaseTest {
 
     @Test
     void endorsingYourOwnAnswerIsSilent() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerEndorsedEvent("evt-5", NOW, 100L, 3L, 7L, 7L, "自己认证自己"));
 
@@ -133,7 +133,7 @@ class DiscoveryApplicationEdgeCaseTest {
 
     @Test
     void commentWithoutMentionTouchesNothing() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new CommentPostedEvent("evt-6", NOW, 55L, 3L, 7L, "这里没有任何提及"));
 
@@ -146,7 +146,7 @@ class DiscoveryApplicationEdgeCaseTest {
         when(qa.findQuestion(3L)).thenReturn(Optional.of(
                 new com.campusoverflow.qa.api.QuestionRef(3L, 1L, null, "红黑树怎么旋转", null, false)));
         when(identity.findByDisplayName("查无此人")).thenReturn(Optional.empty());
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new CommentPostedEvent("evt-7", NOW, 55L, 3L, 7L, "感谢 @查无此人"));
 
@@ -155,7 +155,7 @@ class DiscoveryApplicationEdgeCaseTest {
 
     @Test
     void bountyAwardAndBadgeAwardProduceNotifications() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new BountyAwardedEvent("evt-8", NOW, 40L, 3L, 7L, 9L, 50));
         projector.on(new BadgeAwardedEvent("evt-9", NOW, 9L, "FIRST_ACCEPT", "首次被采纳"));

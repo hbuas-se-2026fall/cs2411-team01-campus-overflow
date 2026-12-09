@@ -45,8 +45,8 @@ export function QuestionDetailPage() {
       <article>
         <h1>{q.title}</h1>
         <p className="muted">
-          {q.author.displayName} · {new Date(q.createdAt).toLocaleString('zh-CN')} · {q.viewCount}{' '}
-          次浏览
+          <Link to={`/users/${q.author.id}`}>{q.author.displayName}</Link> ·{' '}
+          {new Date(q.createdAt).toLocaleString('zh-CN')} · {q.viewCount} 次浏览
           {q.course && <> · 课程 {q.course.name}</>}
         </p>
 
@@ -121,7 +121,7 @@ export function QuestionDetailPage() {
             <div className="body">
               <div dangerouslySetInnerHTML={{ __html: a.bodyHtml }} />
               <p className="muted">
-                {a.author.displayName}
+                <Link to={`/users/${a.author.id}`}>{a.author.displayName}</Link>
                 {a.endorsedBy && (
                   <span className="endorsed">教师认证 · {a.endorsedBy.displayName}</span>
                 )}
@@ -153,8 +153,9 @@ export function QuestionDetailPage() {
               value={draft}
               onChange={setDraft}
               rows={8}
+              mentionable
               placeholder={
-                '支持 Markdown，代码请使用 ``` 包裹；右侧（手机上切到「预览」）可实时看效果'
+                '支持 Markdown，代码请使用 ``` 包裹；输入 @ 可提醒同学，右侧（手机上切到「预览」）可实时看效果'
               }
             />
             <button

@@ -1,5 +1,6 @@
 import type {
   LeaderboardEntry,
+  LedgerEntry,
   Me,
   Notification,
   Page,
@@ -7,6 +8,7 @@ import type {
   QuestionSummary,
   ReputationProfile,
   SearchResult,
+  UserHandle,
 } from './types';
 
 /** 后端以 RFC 9457 Problem Details 返回错误，这里统一转成带业务码的异常。 */
@@ -105,6 +107,10 @@ export const api = {
 
   leaderboard: (period: string) => get<LeaderboardEntry[]>(`/v1/leaderboard?period=${period}`),
   reputation: (userId: number) => get<ReputationProfile>(`/v1/users/${userId}/reputation`),
+  reputationLedger: (userId: number, page = 1) =>
+    get<Page<LedgerEntry>>(`/v1/users/${userId}/reputation/ledger?page=${page}&size=20`),
+  autocompleteUsers: (q: string) =>
+    get<UserHandle[]>(`/v1/users/autocomplete?q=${encodeURIComponent(q)}&limit=10`),
   bounty: (questionId: number, points: number, days: number) =>
     request<{ id: number }>('POST', `/v1/questions/${questionId}/bounty`, { points, days }),
 

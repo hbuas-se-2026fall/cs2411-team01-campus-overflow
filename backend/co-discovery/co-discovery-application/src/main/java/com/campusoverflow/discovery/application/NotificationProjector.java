@@ -26,11 +26,14 @@ public class NotificationProjector {
     private final NotificationRepository notifications;
     private final IdentityApi identity;
     private final QaQueryApi qa;
+    private final NotificationStreamSink stream;
 
-    public NotificationProjector(NotificationRepository notifications, IdentityApi identity, QaQueryApi qa) {
+    public NotificationProjector(NotificationRepository notifications, IdentityApi identity, QaQueryApi qa,
+                                 NotificationStreamSink stream) {
         this.notifications = notifications;
         this.identity = identity;
         this.qa = qa;
+        this.stream = stream;
     }
 
     @EventListener
@@ -106,13 +109,17 @@ public class NotificationProjector {
                 eventKey(e.eventId(), NotificationType.BADGE_AWARDED, e.userId()), e.occurredAt());
     }
 
-    /** 幂等写入：同一 (sourceEventId, recipientId) 只落一条通知，事件重复投递不会重复提醒。 */
+    /** 幂等写入：同一 (sourceEventId, recipientId) 只落一条通知，事件重复投递不会重复提醒；随后经 SSE 推送。 */
     private void notify(long recipientId, NotificationType type, String title, String link, String eventId,
                         java.time.Instant at) {
         if (notifications.exists(eventId, recipientId)) {
             return;
         }
-        notifications.save(Notification.create(recipientId, type, title, link, eventId, at));
+        Notification notification = Notification.create(recipientId, type, title, link, eventId, at);
+        notifications.save(notification);
+        stream.push(recipientId, new NotificationView(notification.id() == null ? 0L : notification.id(),
+                notification.type().name(), notification.title(), notification.link(), notification.read(),
+                notification.createdAt()));
     }
 
     private String name(long userId) {

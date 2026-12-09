@@ -123,7 +123,7 @@ class DiscoveryApplicationTest {
     @Test
     void answerSubmissionNotifiesQuestionAuthorWithAuthorName() {
         when(identity.findUser(9L)).thenReturn(Optional.of(new UserSummary(9L, "王老师", Role.TEACHER, true, "计算机学院")));
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerSubmittedEvent("evt-10", NOW, 100L, 3L, 9L, 7L, "红黑树怎么旋转"));
 
@@ -138,7 +138,7 @@ class DiscoveryApplicationTest {
 
     @Test
     void selfAnsweredQuestionDoesNotNotifyYourself() {
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerSubmittedEvent("evt-11", NOW, 100L, 3L, 7L, 7L, "自问自答"));
 
@@ -148,7 +148,7 @@ class DiscoveryApplicationTest {
     @Test
     void duplicatedEventDoesNotCreateSecondNotification() {
         when(notifications.exists(anyString(), anyLong())).thenReturn(true);
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new AnswerSubmittedEvent("evt-12", NOW, 100L, 3L, 9L, 7L, "重复投递"));
 
@@ -161,7 +161,7 @@ class DiscoveryApplicationTest {
                 .thenReturn(Optional.of(new UserSummary(9L, "王老师", Role.TEACHER, true, "计算机学院")));
         when(identity.findUser(7L)).thenReturn(Optional.of(new UserSummary(7L, "彭天赐", Role.STUDENT, false, "计算机学院")));
         when(qa.findQuestion(3L)).thenReturn(Optional.of(new QuestionRef(3L, 1L, null, "红黑树怎么旋转", null, false)));
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new CommentPostedEvent("evt-13", NOW, 55L, 3L, 7L, "感谢 @王老师 的讲解"));
 
@@ -177,7 +177,7 @@ class DiscoveryApplicationTest {
     void mentionOfYourselfIsIgnored() {
         when(identity.findByDisplayName("彭天赐"))
                 .thenReturn(Optional.of(new UserSummary(7L, "彭天赐", Role.STUDENT, false, "计算机学院")));
-        NotificationProjector projector = new NotificationProjector(notifications, identity, qa);
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
 
         projector.on(new CommentPostedEvent("evt-14", NOW, 55L, 3L, 7L, "我 @彭天赐 自己"));
 
