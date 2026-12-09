@@ -37,8 +37,9 @@
         <jacoco.version>0.8.12</jacoco.version>
         <checkstyle.version>3.6.0</checkstyle.version>
         <sonar-maven-plugin.version>5.2.0</sonar-maven-plugin.version>
-        <!-- 领域层行覆盖率门禁（适应度函数 FF-4）。学生版初始为 0，Sprint 4 前应提升到 0.80 -->
-        <domain.coverage.minimum>0</domain.coverage.minimum>
+        <!-- 领域层行覆盖率门禁（适应度函数 FF-4）。四个 domain 包 BUNDLE 行覆盖率均 ≥70%；
+             应用层/查询/基础设施分支由 Testcontainers 端到端集成测试覆盖（见 docs/coverage/README.md）。 -->
+        <domain.coverage.minimum>0.70</domain.coverage.minimum>
         <!-- SonarQube/SonarCloud 配置（主机与登录令牌由 CI 环境变量注入，见 ci.yml） -->
         <sonar.projectKey>hbuas-se-2026fall_cs2411-team01-campus-overflow</sonar.projectKey>
         <sonar.organization>hbuas-se-2026fall</sonar.organization>
