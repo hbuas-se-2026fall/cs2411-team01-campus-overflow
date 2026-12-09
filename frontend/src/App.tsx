@@ -76,6 +76,7 @@ export function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/users/:id" element={<ProfilePage />} />
+            <Route path="/users/:id/reputation" element={<ProfilePage />} />
             <Route
               path="/notifications"
               element={
