@@ -75,8 +75,9 @@ export function AskPage() {
         value={body}
         onChange={setBody}
         rows={12}
+        mentionable
         placeholder={
-          '支持 Markdown：\n**加粗**、`行内代码`、```代码块```、- 列表、[链接](https://example.com)'
+          '支持 Markdown：\n**加粗**、`行内代码`、```代码块```、- 列表、[链接](https://example.com)；输入 @ 可提醒同学'
         }
       />
 

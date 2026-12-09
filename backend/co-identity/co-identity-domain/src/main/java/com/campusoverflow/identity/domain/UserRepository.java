@@ -22,6 +22,9 @@ public interface UserRepository {
 
     List<User> findAllById(Collection<Long> ids);
 
+    /** 按昵称或学号/工号模糊匹配，仅返回启用账号，最多 limit 条；用于 @昵称补全。 */
+    List<User> findByKeyword(String keyword, int limit);
+
     PageResult<User> findByVerified(boolean verified, PageRequest page);
 
     User save(User user);

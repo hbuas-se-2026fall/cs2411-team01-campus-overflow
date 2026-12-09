@@ -376,6 +376,35 @@ article h1 {
   min-height: 200px;
   resize: vertical;
 }
+.md-input-wrap {
+  position: relative;
+}
+.mention-pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  max-height: 220px;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+}
+.mention-pop li {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mention-pop li.active,
+.mention-pop li:hover {
+  background: var(--bg);
+}
 .md-panes .preview {
   background: #fff;
   border: 1px solid var(--line);

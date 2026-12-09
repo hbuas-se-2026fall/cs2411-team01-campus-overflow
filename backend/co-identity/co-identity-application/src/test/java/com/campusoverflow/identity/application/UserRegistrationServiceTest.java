@@ -145,6 +145,14 @@ class UserRegistrationServiceTest {
         }
 
         @Override
+        public List<User> findByKeyword(String keyword, int limit) {
+            return store.values().stream()
+                    .filter(u -> u.displayName().contains(keyword) || u.username().contains(keyword))
+                    .limit(limit)
+                    .toList();
+        }
+
+        @Override
         public PageResult<User> findByVerified(boolean verified, PageRequest page) {
             return PageResult.empty(page.page(), page.size());
         }

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 @Tag(name = "通知 Notification")
 @RestController
@@ -23,9 +24,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class NotificationController {
 
     private final NotificationService notifications;
+    private final NotificationStreamRegistry stream;
 
-    public NotificationController(NotificationService notifications) {
+    public NotificationController(NotificationService notifications, NotificationStreamRegistry stream) {
         this.notifications = notifications;
+        this.stream = stream;
+    }
+
+    @Operation(summary = "我的通知（SSE 实时推送，失败时前端回退轮询）")
+    @GetMapping("/stream")
+    public SseEmitter stream(@Parameter(hidden = true) Actor actor) {
+        return stream.register(actor.userId());
     }
 
     @Operation(summary = "我的通知")

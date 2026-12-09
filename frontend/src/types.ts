@@ -106,3 +106,20 @@ export interface ReputationProfile {
   frozenPoints?: number;
   badges: { code: string; name: string; description: string; awardedAt: string }[];
 }
+
+export interface LedgerEntry {
+  id: number;
+  reason: string;
+  reasonLabel: string;
+  delta: number;
+  refType: string;
+  refId: number;
+  createdAt: string;
+}
+
+export interface UserHandle {
+  id: number;
+  username: string;
+  displayName: string;
+  verified: boolean;
+}
