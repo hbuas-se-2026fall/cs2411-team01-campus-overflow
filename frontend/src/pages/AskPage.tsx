@@ -7,6 +7,7 @@ import { MarkdownEditor } from '../components/MarkdownEditor';
 
 export function AskPage() {
   const { me } = useAuth();
+  const canBounty = ['TA', 'TEACHER', 'ADMIN'].includes(me?.role ?? 'STUDENT');
   const navigate = useNavigate();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -101,20 +102,22 @@ export function AskPage() {
         </select>
       </label>
 
-      <div className="bounty-row">
-        {bounty ? (
-          <span>
-            已设置悬赏 <b>{bounty.points}</b> 分 · {bounty.days} 天
-            <button type="button" className="link" onClick={() => setBounty(null)}>
-              取消悬赏
+      {canBounty && (
+        <div className="bounty-row">
+          {bounty ? (
+            <span>
+              已设置悬赏 <b>{bounty.points}</b> 分 · {bounty.days} 天
+              <button type="button" className="link" onClick={() => setBounty(null)}>
+                取消悬赏
+              </button>
+            </span>
+          ) : (
+            <button type="button" onClick={() => setBountyOpen(true)}>
+              + 添加悬赏（吸引更多回答）
             </button>
-          </span>
-        ) : (
-          <button type="button" onClick={() => setBountyOpen(true)}>
-            + 添加悬赏（吸引更多回答）
-          </button>
-        )}
-      </div>
+          )}
+        </div>
+      )}
 
       {error && <p className="error">{error}</p>}
       <button className="primary" disabled={submitting} onClick={submit}>

@@ -1,4 +1,6 @@
 import type {
+  AdminUser,
+  Bounty,
   LeaderboardEntry,
   LedgerEntry,
   Me,
@@ -74,9 +76,16 @@ export const api = {
   question: (id: number) => get<QuestionDetail>(`/v1/questions/${id}`),
   ask: (body: { courseId?: number; title: string; body: string; tags: string[] }) =>
     request<{ id: number }>('POST', '/v1/questions', body),
+  editQuestion: (
+    id: number,
+    body: { courseId?: number; title: string; body: string; tags: string[] },
+  ) => request<void>('PUT', `/v1/questions/${id}`, body),
   deleteQuestion: (id: number) => request<void>('DELETE', `/v1/questions/${id}`),
   answer: (questionId: number, body: string) =>
     request<{ id: number }>('POST', `/v1/questions/${questionId}/answers`, { body }),
+  editAnswer: (answerId: number, body: string) =>
+    request<void>('PUT', `/v1/answers/${answerId}`, { body }),
+  deleteAnswer: (answerId: number) => request<void>('DELETE', `/v1/answers/${answerId}`),
   accept: (questionId: number, answerId: number) =>
     request<void>('PUT', `/v1/questions/${questionId}/accepted-answer`, { answerId }),
   endorse: (answerId: number) => request<void>('POST', `/v1/answers/${answerId}/endorsement`, {}),
@@ -113,8 +122,18 @@ export const api = {
     get<UserHandle[]>(`/v1/users/autocomplete?q=${encodeURIComponent(q)}&limit=10`),
   bounty: (questionId: number, points: number, days: number) =>
     request<{ id: number }>('POST', `/v1/questions/${questionId}/bounty`, { points, days }),
+  bountyLatest: (questionId: number) =>
+    get<Bounty | undefined>(`/v1/questions/${questionId}/bounty`),
 
-  notifications: () => get<Page<Notification>>('/v1/notifications'),
+  notifications: (page = 1) =>
+    get<Page<Notification>>(`/v1/notifications?page=${page}${page > 1 ? '' : ''}`),
   unreadCount: () => get<{ count: number }>('/v1/notifications/unread-count'),
+  readNotification: (id: number) => request<void>('POST', `/v1/notifications/${id}/read`),
   readAll: () => request<{ updated: number }>('POST', '/v1/notifications/read-all', {}),
+
+  adminUsers: (verified: boolean, page = 1) =>
+    get<Page<AdminUser>>(`/v1/admin/users?verified=${verified}${page > 1 ? `&page=${page}` : ''}`),
+  verifyUser: (userId: number) => request<void>('POST', `/v1/admin/users/${userId}/verify`),
+  changeUserRole: (userId: number, role: string) =>
+    request<void>('PUT', `/v1/admin/users/${userId}/role`, { role }),
 };
