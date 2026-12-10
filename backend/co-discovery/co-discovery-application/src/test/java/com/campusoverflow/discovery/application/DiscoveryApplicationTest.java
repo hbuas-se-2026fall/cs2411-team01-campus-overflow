@@ -184,6 +184,35 @@ class DiscoveryApplicationTest {
         verify(notifications, never()).save(any());
     }
 
+    @Test
+    void deletedContentNotifiesAuthorWithDeletedType() {
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
+
+        projector.on(new ContentDeletedEvent("evt-15", NOW, "ANSWER", 100L, 3L, 7L));
+
+        ArgumentCaptor<Notification> captor = ArgumentCaptor.forClass(Notification.class);
+        verify(notifications).save(captor.capture());
+        Notification saved = captor.getValue();
+        assertThat(saved.recipientId()).isEqualTo(7L);
+        assertThat(saved.type()).isEqualTo(NotificationType.CONTENT_DELETED);
+        assertThat(saved.title()).contains("回答").contains("已被删除");
+        assertThat(saved.link()).isEqualTo("/questions/3");
+    }
+
+    @Test
+    void deletedQuestionNotifiesAuthorAsQuestion() {
+        NotificationProjector projector = new NotificationProjector(notifications, identity, qa, (id, view) -> {});
+
+        projector.on(new ContentDeletedEvent("evt-16", NOW, "QUESTION", 3L, 3L, 7L));
+
+        ArgumentCaptor<Notification> captor = ArgumentCaptor.forClass(Notification.class);
+        verify(notifications).save(captor.capture());
+        Notification saved = captor.getValue();
+        assertThat(saved.recipientId()).isEqualTo(7L);
+        assertThat(saved.type()).isEqualTo(NotificationType.CONTENT_DELETED);
+        assertThat(saved.title()).contains("问题").contains("已被删除");
+    }
+
     // ---------- SearchIndexProjector ----------
 
     @Test
@@ -223,7 +252,7 @@ class DiscoveryApplicationTest {
         when(processed.markProcessed("evt-23", SearchIndexProjector.CONSUMER)).thenReturn(true);
         SearchIndexProjector projector = new SearchIndexProjector(index, processed);
 
-        projector.on(new ContentDeletedEvent("evt-23", NOW, "QUESTION", 3L, 3L));
+        projector.on(new ContentDeletedEvent("evt-23", NOW, "QUESTION", 3L, 3L, 7L));
 
         verify(index).markDeleted(3L);
         verify(index, never()).adjustAnswerCount(anyLong(), anyInt(), any());

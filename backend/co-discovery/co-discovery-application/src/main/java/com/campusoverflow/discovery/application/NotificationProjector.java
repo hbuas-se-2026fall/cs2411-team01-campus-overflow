@@ -12,6 +12,7 @@ import com.campusoverflow.qa.api.event.AnswerAcceptedEvent;
 import com.campusoverflow.qa.api.event.AnswerEndorsedEvent;
 import com.campusoverflow.qa.api.event.AnswerSubmittedEvent;
 import com.campusoverflow.qa.api.event.CommentPostedEvent;
+import com.campusoverflow.qa.api.event.ContentDeletedEvent;
 import com.campusoverflow.reputation.api.event.BadgeAwardedEvent;
 import com.campusoverflow.reputation.api.event.BountyAwardedEvent;
 import java.util.Set;
@@ -107,6 +108,16 @@ public class NotificationProjector {
                 "你获得了徽章「" + e.badgeName() + "」",
                 "/users/" + e.userId() + "/reputation",
                 eventKey(e.eventId(), NotificationType.BADGE_AWARDED, e.userId()), e.occurredAt());
+    }
+
+    @EventListener
+    @Transactional
+    public void on(ContentDeletedEvent e) {
+        String what = "ANSWER".equals(e.targetType()) ? "回答" : "问题";
+        notify(e.authorId(), NotificationType.CONTENT_DELETED,
+                "你的" + what + "已被删除",
+                "/questions/" + e.questionId(),
+                eventKey(e.eventId(), NotificationType.CONTENT_DELETED, e.authorId()), e.occurredAt());
     }
 
     /** 幂等写入：同一 (sourceEventId, recipientId) 只落一条通知，事件重复投递不会重复提醒；随后经 SSE 推送。 */

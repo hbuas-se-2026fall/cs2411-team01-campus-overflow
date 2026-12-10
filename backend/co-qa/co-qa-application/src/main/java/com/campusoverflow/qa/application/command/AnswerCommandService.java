@@ -78,7 +78,7 @@ public class AnswerCommandService {
         listCache.invalidateAll();
         audit.record("ANSWER_DELETED", actor.userId(), "ANSWER", String.valueOf(answerId), "回答被软删除");
         events.publish(new ContentDeletedEvent(EventIds.next(), clock.instant(), "ANSWER", answerId,
-                answer.questionId()));
+                answer.questionId(), answer.authorId()));
     }
 
     /** 场景 R-2：采纳最佳答案。状态变更与 Outbox 事件在同一事务提交；声誉结算异步进行。 */

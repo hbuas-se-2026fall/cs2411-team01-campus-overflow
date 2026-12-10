@@ -100,7 +100,7 @@ public class QuestionCommandService {
         listCache.invalidateAll();
         audit.record("QUESTION_DELETED", actor.userId(), "QUESTION", String.valueOf(questionId), "问题被软删除");
         events.publish(new ContentDeletedEvent(EventIds.next(), clock.instant(), "QUESTION", questionId,
-                questionId));
+                questionId, question.authorId()));
     }
 
     private Question load(long questionId) {

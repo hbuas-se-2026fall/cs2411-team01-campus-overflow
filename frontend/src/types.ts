@@ -36,6 +36,7 @@ export interface QuestionSummary {
   answerCount: number;
   viewCount: number;
   accepted: boolean;
+  bountyOpen?: boolean;
   createdAt: string;
 }
 
@@ -58,6 +59,7 @@ export interface Answer {
   myVote: number;
   canEdit: boolean;
   createdAt: string;
+  updatedAt?: string;
   comments: Comment[];
 }
 
@@ -75,9 +77,34 @@ export interface QuestionDetail {
   acceptedAnswerId?: number;
   myVote: number;
   createdAt: string;
+  updatedAt?: string;
   permissions: { canEdit: boolean; canDelete: boolean; canAccept: boolean; canManage: boolean };
   comments: Comment[];
   answers: Answer[];
+}
+
+export interface Bounty {
+  id: number;
+  questionId: number;
+  sponsorId: number;
+  sponsorName: string;
+  points: number;
+  status: string;
+  createdAt: string;
+  expiresAt: string;
+  winnerId?: number;
+  answerId?: number;
+}
+
+export interface AdminUser {
+  id: number;
+  maskedUsername: string;
+  displayName: string;
+  role: Role;
+  verified: boolean;
+  college?: string;
+  className?: string;
+  createdAt: string;
 }
 
 export interface SearchResult extends QuestionSummary {

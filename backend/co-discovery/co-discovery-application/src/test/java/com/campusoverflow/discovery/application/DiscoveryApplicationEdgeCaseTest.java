@@ -196,7 +196,7 @@ class DiscoveryApplicationEdgeCaseTest {
         when(processed.markProcessed(anyString(), anyString())).thenReturn(true);
         SearchIndexProjector projector = new SearchIndexProjector(index, processed);
 
-        projector.on(new ContentDeletedEvent("evt-12", NOW, "ANSWER", 100L, 3L));
+        projector.on(new ContentDeletedEvent("evt-12", NOW, "ANSWER", 100L, 3L, 7L));
 
         verify(index).adjustAnswerCount(3L, -1, NOW);
         verify(index, never()).markDeleted(3L);
